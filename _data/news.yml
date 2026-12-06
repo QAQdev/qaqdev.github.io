@@ -1,3 +1,8 @@
+- date: "2026.12"
+  html: >-
+    🚀 We released <a href="https://zhenglin-cheng.com/diffusion_pond" target="_blank" rel="noopener noreferrer">DiffusionPOND</a>,
+    a scalable, teacher-free online RL framework for <strong>few-step diffusion models!</strong>
+
 - date: "2026.09"
   html: >-
     We released the <a href="https://github.com/inclusionAI/LLaDA-Image" target="_blank" rel="noopener noreferrer">LLaDA-Image</a>

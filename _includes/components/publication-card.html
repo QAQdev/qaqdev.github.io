@@ -4,16 +4,33 @@
   <div class="pub-media pub-media--{{ paper.orientation | default: 'landscape' }}" data-slideshow data-lightbox-group>
     <div class="pub-media__stage">
       {% for slide in paper.slides %}
-        <div class="slide-item{% if slide.diagram %} slide-item--diagram{% endif %}{% if forloop.first %} is-active{% endif %}">
-          <img
-            {% if forloop.first %}src="{{ slide.src | relative_url }}"{% else %}data-src="{{ slide.src | relative_url }}"{% endif %}
-            data-full-src="{{ slide.full_src | default: slide.src | relative_url }}"
-            alt="{{ slide.alt }}"
-            data-zoomable
-            data-caption="{{ slide.caption | default: slide.alt }}"
-            loading="lazy"
-            decoding="async">
-        </div>
+        {% if slide.video_src %}
+          <div class="slide-item slide-item--video{% if forloop.first %} is-active{% endif %}">
+            <video
+              class="pub-video"
+              playsinline
+              preload="none"
+              poster="{{ slide.src | relative_url }}"
+              data-video-src="{{ slide.video_src }}"
+              data-caption="{{ slide.caption | default: slide.alt }}"
+              data-zoomable></video>
+            <button class="video-play-btn" type="button" aria-label="Play {{ slide.alt }}">
+              <span class="video-play-btn__tri" aria-hidden="true"></span>
+              <span>Play{% if slide.duration %} · {{ slide.duration }}{% endif %}</span>
+            </button>
+          </div>
+        {% else %}
+          <div class="slide-item{% if slide.diagram %} slide-item--diagram{% endif %}{% if forloop.first %} is-active{% endif %}">
+            <img
+              {% if forloop.first %}src="{{ slide.src | relative_url }}"{% else %}data-src="{{ slide.src | relative_url }}"{% endif %}
+              data-full-src="{{ slide.full_src | default: slide.src | relative_url }}"
+              alt="{{ slide.alt }}"
+              data-zoomable
+              data-caption="{{ slide.caption | default: slide.alt }}"
+              loading="lazy"
+              decoding="async">
+          </div>
+        {% endif %}
       {% endfor %}
     </div>
 

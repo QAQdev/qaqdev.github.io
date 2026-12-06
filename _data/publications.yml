@@ -1,3 +1,55 @@
+- id: "diffusion-pond"
+  venue: "arXiv · 2026"
+  venue_style: "report"
+  title: "DiffusionPOND: Scalable and Online Reinforcement Learning for Few-step Diffusion Models"
+  url: "https://arxiv.org/abs/2612.03900"
+  orientation: "landscape"
+  slides:
+    - src: "/images/thumbs/diffusionpond-poster.webp"
+      video_src: "https://zhenglin-cheng.com/diffusion_pond/assets/video/promo_blueprint_v2.mp4"
+      duration: "3:33"
+      alt: "DiffusionPOND 3:33 overview video"
+      caption: "DiffusionPOND — 3:33 Narrated Overview Film"
+    - src: "/images/thumbs/diffusionpond-teaser.webp"
+      full_src: "/images/diffusionpond-teaser.jpg"
+      alt: "DiffusionPOND positive-negative distribution matching intuition"
+      caption: "DiffusionPOND — Online RL for few-step diffusion via positive–negative distribution matching"
+      diagram: true
+    - src: "/images/thumbs/diffusionpond-method.webp"
+      full_src: "/images/diffusionpond-method.png"
+      alt: "DiffusionPOND framework diagram"
+      caption: "DiffusionPOND — Positive–Negative Distribution Matching framework"
+      diagram: true
+  authors:
+    - name: "Zhenglin Cheng"
+      me: true
+    - name: "Peng Sun"
+    - name: "Jun Xie"
+    - name: "Jiacheng Liu"
+    - name: "Jiaming Liu"
+    - name: "Jiaqi Wang"
+    - name: "Tao Lin"
+  summary: >-
+    A <strong>teacher-free, black-box online RL framework</strong> for few-step diffusion models
+    via <strong>positive–negative distribution matching</strong>—no teacher, reward gradients, or likelihoods.
+  links:
+    - type: "paper"
+      label: "Paper"
+      url: "https://arxiv.org/abs/2612.03900"
+    - type: "project"
+      label: "Project"
+      url: "https://zhenglin-cheng.com/diffusion_pond"
+    - type: "github"
+      label: "Code"
+      url: "https://github.com/Tencent-TEXCH/DiffusionPOND"
+      repo: "Tencent-TEXCH/DiffusionPOND"
+    - type: "huggingface"
+      label: "Models"
+      url: "https://huggingface.co/Tencent-TEXCH/DiffusionPOND"
+    - type: "huggingface"
+      label: "HF Paper"
+      url: "https://huggingface.co/papers/2612.03900"
+
 - id: "llada-image"
   venue: "Technical Report · 2026"
   venue_style: "report"

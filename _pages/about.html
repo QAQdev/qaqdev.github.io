@@ -12,7 +12,7 @@ redirect_from:
 {% assign exp = site.data.experience %}
 
 <section id="about" class="section">
-  <p class="intro-kicker">{{ profile.intro_kicker }}</p>
+  {% if profile.intro_kicker %}<p class="intro-kicker">{{ profile.intro_kicker }}</p>{% endif %}
   <p class="intro-body">{{ profile.intro_body_html }}</p>
 
   <div class="research-grid">

@@ -11,10 +11,10 @@
 
 .pub-card {
   display: grid;
-  grid-template-columns: 286px minmax(0, 1fr);
+  grid-template-columns: 316px minmax(0, 1fr);
   gap: 24px;
   align-items: center;
-  padding: 20px;
+  padding: 18px 20px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
@@ -84,12 +84,69 @@
 }
 
 .slide-item--diagram {
-  padding: 14px 16px;
+  padding: 8px 10px;
   background: var(--diagram-bg);
 }
 
 .slide-item--diagram img {
   object-fit: contain;
+}
+
+.slide-item--video {
+  background: #FAF9F6;
+  cursor: pointer;
+}
+
+.slide-item--video.is-playing {
+  background: #0F1115;
+}
+
+.pub-video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  background: transparent;
+}
+
+.video-play-btn {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(20, 19, 18, 0.78);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: #FAF9F6;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.16s ease, transform 0.16s ease;
+}
+
+.video-play-btn:hover {
+  background: rgba(20, 19, 18, 0.94);
+  transform: translateX(-50%) scale(1.03);
+}
+
+.video-play-btn__tri {
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 4.5px 0 4.5px 8px;
+  border-color: transparent transparent transparent #FAF9F6;
+  display: inline-block;
+}
+
+.slide-item--video.is-playing .video-play-btn {
+  display: none;
 }
 
 /* Dedicated Slim Control Bar Below Figure */
@@ -211,10 +268,10 @@
 
 .pub-title {
   font-family: var(--font-display);
-  font-size: 17.5px;
+  font-size: 16.8px;
   font-weight: 700;
-  line-height: 1.34;
-  margin: 0 0 7px;
+  line-height: 1.32;
+  margin: 0 0 6px;
 }
 
 .pub-title a {
@@ -306,19 +363,19 @@
 .pub-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 5px;
 }
 
 .pill-link {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 4px 8px;
+  gap: 4.5px;
+  padding: 4px 7.5px;
   border-radius: 7px;
   border: 1px solid var(--border-strong);
   background: var(--bg);
   color: var(--ink-secondary);
-  font-size: 11.8px;
+  font-size: 11.6px;
   font-weight: 500;
   line-height: 1.3;
   text-decoration: none;

@@ -14,7 +14,7 @@
 }
 
 .masthead__inner {
-  max-width: 1100px;
+  max-width: 1240px;
   margin: 0 auto;
   padding: 13px 28px;
   display: flex;
@@ -152,12 +152,12 @@
 
 /* Main 2-Column Editorial Grid */
 .layout {
-  max-width: 1100px;
+  max-width: 1240px;
   margin: 0 auto;
   padding: 48px 28px 88px;
   display: grid;
-  grid-template-columns: 244px minmax(0, 1fr);
-  gap: 56px;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 52px;
   align-items: start;
 }
 

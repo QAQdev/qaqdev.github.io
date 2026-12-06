@@ -7,9 +7,8 @@ email: "zhenglin.cheng@zju.edu.cn"
 email_display: "zju.edu.cn"
 cv_url: "/images/Zhenglin_Cheng_CV.pdf"
 cv_label: "Curriculum Vitae (Jan 2026)"
-latest_paper_id: "llada-image"
+latest_paper_id: "diffusion-pond"
 
-intro_kicker: "Generative Modeling · World Models"
 intro_body_html: >-
   I am a third-year Ph.D. student at
   <img class="inline-logo" src="/images/thumbs/lab-logo.webp" alt="LINs Lab">
@@ -23,11 +22,14 @@ intro_body_html: >-
 
 research_focus:
   - index: "01 / FOCUS"
-    title: "Interactive Video & World Models"
-    description: "Making video diffusion models strong, responsive, and real-time interactive entrypoints for real-world users."
+    title: "Interactive Multimodal Agents"
+    description: "Combining LLM-based coding agents with video generators to build responsive, interactive multimodal agents for real-world users."
   - index: "02 / FOCUS"
-    title: "Few-Step Generation"
+    title: "Few-step Generation"
     description: "Training and distilling large continuous diffusion generators into high-fidelity 1-step or few-step models."
+  - index: "03 / FOCUS"
+    title: "Diffusion Reinforcement Learning"
+    description: "Online RL for multi-step, few-step, and autoregressive generators, focusing on scalable training and long-horizon credit assignment."
 
 socials:
   - label: "Email"
