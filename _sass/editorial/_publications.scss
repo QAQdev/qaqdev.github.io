@@ -10,8 +10,10 @@
 }
 
 .pub-card {
+  position: relative;
+  overflow: hidden;
   display: grid;
-  grid-template-columns: 316px minmax(0, 1fr);
+  grid-template-columns: 306px minmax(0, 1fr);
   gap: 24px;
   align-items: center;
   padding: 18px 20px;
@@ -22,10 +24,54 @@
   transition: box-shadow 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 
+.pub-card--award {
+  padding-top: 28px;
+}
+
+.pub-award-tag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 11px 4px 10px;
+  border-radius: 0 0 10px 0;
+  background: #9A5B25;
+  color: #FAF9F6;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  line-height: 1.25;
+}
+
+.pub-award-tag svg {
+  width: 10px;
+  height: 10px;
+  fill: currentColor;
+  flex-shrink: 0;
+}
+
+:root[data-theme="dark"] .pub-award-tag {
+  background: rgba(221, 164, 97, 0.18);
+  color: #F2C078;
+  border-right: 1px solid rgba(221, 164, 97, 0.34);
+  border-bottom: 1px solid rgba(221, 164, 97, 0.34);
+}
+
 .pub-card:hover {
   border-color: var(--border-strong);
   box-shadow: var(--shadow-hover);
   transform: translateY(-1px);
+}
+
+/* Defer layout/paint for below-the-fold publication cards */
+.pub-card:nth-child(n+3) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 270px;
 }
 
 /* Media Container with Dedicated Bottom Control Strip (Zero Overlap!) */
@@ -52,6 +98,10 @@
 
 .pub-media--landscape .pub-media__stage {
   aspect-ratio: 16 / 10.6;
+}
+
+.pub-media--square .pub-media__stage {
+  aspect-ratio: 5 / 4;
 }
 
 .slide-item {
@@ -409,6 +459,14 @@
 
 .pill-link--hf .pill-link__icon {
   color: var(--hf-accent);
+}
+
+:root[data-theme="dark"] .pill-link--jiqizhixin .pill-link__icon img {
+  filter: invert(1) brightness(1.08);
+}
+
+.pill-link--wechat .pill-link__icon {
+  color: #07C160;
 }
 
 .pill-stars {

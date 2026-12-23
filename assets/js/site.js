@@ -22,6 +22,8 @@
     initGitHubStars();
     initEmailCopy();
     initSmoothScroll();
+    initDeferredOneko();
+    initServiceWorker();
   });
 
   /* 1. Theme Switcher */
@@ -418,13 +420,14 @@
     });
   }
 
-  /* 6. Live GitHub Stars with Session Cache */
+  /* 6. Live GitHub Stars with localStorage SWR Cache + Viewport Lazy Trigger */
   function initGitHubStars() {
     var badges = Array.prototype.slice.call(document.querySelectorAll('[data-github-stars]'));
     if (!badges.length || !window.fetch) return;
 
-    var CACHE_TTL_MS = 15 * 60 * 1000;
+    var CACHE_TTL_MS = 60 * 60 * 1000;
     var repoMap = {};
+    var staleRepos = [];
 
     badges.forEach(function (el) {
       var repo = el.getAttribute('data-github-stars');
@@ -452,7 +455,7 @@
 
     function saveCache(cacheKey, valueText, titleText) {
       try {
-        sessionStorage.setItem(
+        localStorage.setItem(
           cacheKey,
           JSON.stringify({ value: valueText, title: titleText, ts: Date.now() })
         );
@@ -477,40 +480,78 @@
         });
     }
 
+    function refreshStaleRepos() {
+      staleRepos.forEach(function (repo) {
+        var cacheKey = 'gh-stars:' + repo;
+        /* Primary: Shields.io JSON endpoint (avoids unauthenticated GitHub 403 rate limits) */
+        fetch('https://img.shields.io/github/stars/' + repo + '.json')
+          .then(function (res) {
+            if (!res.ok) throw new Error('Shields ' + res.status);
+            return res.json();
+          })
+          .then(function (data) {
+            if (data && data.value && data.value !== 'repo not found' && data.value !== 'inaccessible') {
+              var title = data.value + ' GitHub stars';
+              renderRepo(repo, data.value, title);
+              saveCache(cacheKey, data.value, title);
+              return;
+            }
+            return fetchFromGitHubApi(repo, cacheKey);
+          })
+          .catch(function () {
+            return fetchFromGitHubApi(repo, cacheKey).catch(function () {
+              /* Gracefully stay hidden if offline */
+            });
+          });
+      });
+    }
+
+    /* Phase 1: Instant 0ms paint from localStorage SWR cache */
     Object.keys(repoMap).forEach(function (repo) {
       var cacheKey = 'gh-stars:' + repo;
+      var isFresh = false;
       try {
-        var raw = sessionStorage.getItem(cacheKey);
+        var raw = localStorage.getItem(cacheKey);
         if (raw) {
           var cached = JSON.parse(raw);
-          if (cached && cached.value && Date.now() - cached.ts < CACHE_TTL_MS) {
+          if (cached && cached.value) {
             renderRepo(repo, cached.value, cached.title);
-            return;
+            if (Date.now() - cached.ts < CACHE_TTL_MS) {
+              isFresh = true;
+            }
           }
         }
       } catch (e) {}
-
-      /* Primary: Shields.io JSON endpoint (avoids unauthenticated GitHub 403 rate limits) */
-      fetch('https://img.shields.io/github/stars/' + repo + '.json')
-        .then(function (res) {
-          if (!res.ok) throw new Error('Shields ' + res.status);
-          return res.json();
-        })
-        .then(function (data) {
-          if (data && data.value && data.value !== 'repo not found' && data.value !== 'inaccessible') {
-            var title = data.value + ' GitHub stars';
-            renderRepo(repo, data.value, title);
-            saveCache(cacheKey, data.value, title);
-            return;
-          }
-          return fetchFromGitHubApi(repo, cacheKey);
-        })
-        .catch(function () {
-          return fetchFromGitHubApi(repo, cacheKey).catch(function () {
-            /* Gracefully stay hidden if offline */
-          });
-        });
+      if (!isFresh) staleRepos.push(repo);
     });
+
+    if (!staleRepos.length) return;
+
+    /* Phase 2: Defer network refresh until #publications approaches viewport (or idle) */
+    var pubSection = document.getElementById('publications');
+    var triggered = false;
+    function triggerOnce() {
+      if (triggered) return;
+      triggered = true;
+      refreshStaleRepos();
+    }
+
+    if (pubSection && 'IntersectionObserver' in window) {
+      var observer = new IntersectionObserver(
+        function (entries) {
+          if (entries.some(function (e) { return e.isIntersecting; })) {
+            observer.disconnect();
+            triggerOnce();
+          }
+        },
+        { rootMargin: '250px 0px' }
+      );
+      observer.observe(pubSection);
+    } else if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(triggerOnce, { timeout: 1500 });
+    } else {
+      setTimeout(triggerOnce, 300);
+    }
   }
 
   /* 7. Copy Email on Click (keeps native mailto: while giving instant fallback) */
@@ -563,5 +604,81 @@
         }
       });
     });
+  }
+
+  /* 9. Idle-Deferred Oneko Companion Loader (zero contention with first paint) */
+  function initDeferredOneko() {
+    var scriptUrl = document.body.getAttribute('data-oneko-script');
+    if (!scriptUrl) return;
+
+    var loaded = false;
+    var toggleBtn = document.getElementById('oneko-toggle');
+    var pref = null;
+    try {
+      pref = localStorage.getItem('site-oneko');
+    } catch (e) {}
+
+    if (pref === 'off' && toggleBtn) {
+      toggleBtn.classList.remove('is-active');
+      toggleBtn.setAttribute('aria-pressed', 'false');
+    }
+
+    function loadOnekoScript() {
+      if (loaded) return;
+      loaded = true;
+      var s = document.createElement('script');
+      s.src = scriptUrl;
+      s.async = true;
+      document.body.appendChild(s);
+    }
+
+    if (pref === 'off') {
+      if (toggleBtn) {
+        toggleBtn.addEventListener(
+          'click',
+          function () {
+            try {
+              localStorage.setItem('site-oneko', 'on');
+            } catch (e) {}
+            loadOnekoScript();
+          },
+          { once: true }
+        );
+      }
+      return;
+    }
+
+    function scheduleLoad() {
+      if ('requestIdleCallback' in window) {
+        window.requestIdleCallback(loadOnekoScript, { timeout: 500 });
+      } else {
+        setTimeout(loadOnekoScript, 250);
+      }
+    }
+
+    if (document.readyState === 'complete') {
+      scheduleLoad();
+    } else {
+      window.addEventListener('load', scheduleLoad, { once: true });
+    }
+  }
+
+  /* 10. Stale-While-Revalidate Service Worker Registration (instant repeat loads) */
+  function initServiceWorker() {
+    var swUrl = document.body.getAttribute('data-sw-url');
+    if (!swUrl || !('serviceWorker' in navigator)) return;
+    var isSecure =
+      location.protocol === 'https:' ||
+      location.hostname === 'localhost' ||
+      location.hostname === '127.0.0.1';
+    if (!isSecure) return;
+
+    window.addEventListener(
+      'load',
+      function () {
+        navigator.serviceWorker.register(swUrl).catch(function () {});
+      },
+      { once: true }
+    );
   }
 })();

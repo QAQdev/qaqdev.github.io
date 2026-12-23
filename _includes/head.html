@@ -22,5 +22,8 @@
   })();
 </script>
 
-<link rel="preload" href="{{ '/assets/fonts/inter-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+<link rel="preload" href="{{ '/assets/fonts/inter-subset.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ '/assets/fonts/optima-bold-subset.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ site.data.profile.avatar | relative_url }}" as="image" fetchpriority="high">
+{% capture inline_scss %}{% include inline-styles.scss %}{% endcapture %}
+<style>{{ inline_scss | scssify }}</style>

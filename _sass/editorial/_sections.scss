@@ -11,6 +11,12 @@
   margin-bottom: 0;
 }
 
+#experience,
+#education {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 180px;
+}
+
 .section-header {
   display: flex;
   align-items: baseline;

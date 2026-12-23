@@ -1,6 +1,12 @@
 {% assign paper = include.paper %}
 {% assign slide_count = paper.slides | size %}
-<article id="{{ paper.id }}" class="pub-card">
+<article id="{{ paper.id }}" class="pub-card{% if paper.award %} pub-card--award{% endif %}">
+  {% if paper.award %}
+    <span class="pub-award-tag">
+      {% include components/icon.html name="star" %}
+      <span>{{ paper.award }}</span>
+    </span>
+  {% endif %}
   <div class="pub-media pub-media--{{ paper.orientation | default: 'landscape' }}" data-slideshow data-lightbox-group>
     <div class="pub-media__stage">
       {% for slide in paper.slides %}
@@ -25,6 +31,7 @@
               {% if forloop.first %}src="{{ slide.src | relative_url }}"{% else %}data-src="{{ slide.src | relative_url }}"{% endif %}
               data-full-src="{{ slide.full_src | default: slide.src | relative_url }}"
               alt="{{ slide.alt }}"
+              {% if paper.orientation == 'portrait' %}width="560" height="725"{% elsif paper.orientation == 'square' %}width="600" height="577"{% else %}width="720" height="469"{% endif %}
               data-zoomable
               data-caption="{{ slide.caption | default: slide.alt }}"
               loading="lazy"
@@ -89,7 +96,7 @@
     <div class="pub-links">
       {% for link in paper.links %}
         <a
-          class="pill-link{% if link.type == 'huggingface' %} pill-link--hf{% endif %}"
+          class="pill-link{% if link.type == 'huggingface' %} pill-link--hf{% endif %}{% if link.type == 'jiqizhixin' %} pill-link--jiqizhixin{% endif %}{% if link.type == 'wechat' %} pill-link--wechat{% endif %}"
           href="{{ link.url }}"
           target="_blank"
           rel="noopener noreferrer">

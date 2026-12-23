@@ -11,7 +11,7 @@ latest_paper_id: "diffusion-pond"
 
 intro_body_html: >-
   I am a third-year Ph.D. student at
-  <img class="inline-logo" src="/images/thumbs/lab-logo.webp" alt="LINs Lab">
+  <img class="inline-logo" src="/images/thumbs/lab-logo.webp" alt="LINs Lab" width="17" height="17">
   <a href="https://lins-lab.github.io" target="_blank" rel="noopener noreferrer">LINs Lab, Westlake University</a>
   (joint program with Zhejiang University), advised by
   <a href="https://tlin-taolin.github.io/" target="_blank" rel="noopener noreferrer">Prof. Tao Lin</a>.
@@ -25,11 +25,11 @@ research_focus:
     title: "Interactive Multimodal Agents"
     description: "Combining LLM-based coding agents with video generators to build responsive, interactive multimodal agents for real-world users."
   - index: "02 / FOCUS"
-    title: "Few-step Generation"
-    description: "Training and distilling large continuous diffusion generators into high-fidelity 1-step or few-step models."
+    title: "Efficient Post-training of Generative Models"
+    description: "Few-step distillation and scalable online RL for diffusion and autoregressive generators, focusing on long-horizon credit assignment."
   - index: "03 / FOCUS"
-    title: "Diffusion Reinforcement Learning"
-    description: "Online RL for multi-step, few-step, and autoregressive generators, focusing on scalable training and long-horizon credit assignment."
+    title: "Data & Environments for Post-training"
+    description: "As post-training algorithms converge, the real bottleneck shifts to faithful feedback: verifiable RL sandboxes that resist reward hacking, paired with online data valuation at the policy's learning frontier."
 
 socials:
   - label: "Email"

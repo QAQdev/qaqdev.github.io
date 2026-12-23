@@ -49,6 +49,9 @@
     - type: "huggingface"
       label: "HF Paper"
       url: "https://huggingface.co/papers/2612.03900"
+    - type: "jiqizhixin"
+      label: "机器之心"
+      url: "https://mp.weixin.qq.com/s/1auDxX2aez8dztXOcaioBQ"
 
 - id: "llada-image"
   venue: "Technical Report · 2026"
@@ -208,3 +211,52 @@
     - type: "huggingface"
       label: "Checkpoints"
       url: "https://huggingface.co/collections/LINs-lab/dynmoe-family-665ed5a331a7e84463cab01a"
+
+- id: "msi"
+  venue: "EMNLP 2024 (Main)"
+  venue_style: "conference"
+  title: "Multimodal Self-Instruct: Synthetic Abstract Image and Visual Reasoning Instruction Using Language Model"
+  url: "https://arxiv.org/abs/2407.07053"
+  orientation: "square"
+  slides:
+    - src: "/images/thumbs/msi.webp"
+      full_src: "/images/MSI.png"
+      alt: "Multimodal Self-Instruct synthetic abstract image and visual reasoning examples"
+      caption: "Multimodal Self-Instruct — Synthetic abstract images and visual reasoning benchmarks"
+      diagram: true
+  authors:
+    - name: "Zhenglin Cheng"
+      me: true
+      equal: true
+    - name: "Wenqi Zhang"
+      equal: true
+    - name: "Yuanyu He"
+    - name: "Mengna Wang"
+    - name: "Yongliang Shen"
+    - name: "Zeqi Tan"
+    - name: "Guiyang Hou"
+    - name: "Mingqian He"
+    - name: "Yanna Ma"
+    - name: "Weiming Lu"
+    - name: "Yueting Zhuang"
+  summary: >-
+    An early exploration of <strong>using executable code as a programmatic medium for multimodal data
+    synthesis</strong>—leveraging LLMs to generate massive, verifiable abstract visuals and visual
+    reasoning tasks (charts, graphs, maps, and puzzles) from scratch.
+  links:
+    - type: "paper"
+      label: "Paper"
+      url: "https://arxiv.org/abs/2407.07053"
+    - type: "project"
+      label: "Project"
+      url: "https://multi-modal-self-instruct.github.io/"
+    - type: "github"
+      label: "Code"
+      url: "https://github.com/zwq2018/Multi-modal-Self-instruct"
+      repo: "zwq2018/Multi-modal-Self-instruct"
+    - type: "huggingface"
+      label: "Datasets"
+      url: "https://huggingface.co/datasets/zwq2018/Multi-modal-Self-instruct"
+    - type: "xinzhiyuan"
+      label: "新智元"
+      url: "https://mp.weixin.qq.com/s/lebsZgdlp3iJRSaMXc5COg"

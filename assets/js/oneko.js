@@ -277,7 +277,7 @@
     syncToggleUI(true);
   }
 
-  document.addEventListener('DOMContentLoaded', function () {
+  function bootOneko() {
     var toggleBtn = document.getElementById('oneko-toggle');
     var pref = null;
     try {
@@ -290,7 +290,8 @@
       syncToggleUI(false);
     }
 
-    if (toggleBtn) {
+    if (toggleBtn && !toggleBtn.dataset.onekoBound) {
+      toggleBtn.dataset.onekoBound = '1';
       toggleBtn.addEventListener('click', function () {
         if (isRunning) {
           stopOneko();
@@ -305,5 +306,11 @@
         }
       });
     }
-  });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bootOneko);
+  } else {
+    bootOneko();
+  }
 })();

@@ -86,6 +86,8 @@ redirect_from:
                 <img
                   src="{{ item.logo | relative_url }}"
                   alt="{{ item.logo_alt }}"
+                  width="{{ item.logo_size | default: 18 }}"
+                  height="{{ item.logo_size | default: 18 }}"
                   style="width: {{ item.logo_size | default: 18 }}px; height: {{ item.logo_size | default: 18 }}px;"
                   loading="lazy"
                   decoding="async">

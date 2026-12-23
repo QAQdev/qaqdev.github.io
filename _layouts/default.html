@@ -7,7 +7,9 @@
 
   <body
     data-oneko-target="{{ site.data.profile.latest_paper_id | default: 'llada-image' }}"
-    data-oneko-sprite="{{ '/images/oneko.gif' | relative_url }}">
+    data-oneko-sprite="{{ '/images/oneko.gif' | relative_url }}"
+    data-oneko-script="{{ '/assets/js/oneko.js' | relative_url }}"
+    data-sw-url="{{ '/sw.js' | relative_url }}">
 
     {% include components/masthead.html %}
 

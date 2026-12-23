@@ -4,49 +4,36 @@
 
 @font-face {
   font-family: 'Inter';
-  src: url('../fonts/inter-latin.woff2') format('woff2');
+  src: url('/assets/fonts/inter-subset.woff2') format('woff2');
   font-weight: 400 700;
   font-style: normal;
   font-display: swap;
+  unicode-range: U+0020-007E, U+00A0, U+00A9, U+00B7, U+00D7, U+2013-2014, U+2018-2019, U+201C-201D, U+2026, U+2039-203A, U+2713;
 }
 
 @font-face {
   font-family: 'JetBrains Mono';
-  src: url('../fonts/jetbrains-mono-latin.woff2') format('woff2');
+  src: url('/assets/fonts/jetbrains-mono-subset.woff2') format('woff2');
   font-weight: 400 600;
   font-style: normal;
   font-display: swap;
+  unicode-range: U+0020-007E, U+00A0, U+00A9, U+00B7, U+00D7, U+2013-2014, U+2018-2019, U+201C-201D, U+2026, U+2039-203A, U+2713;
 }
 
 @font-face {
   font-family: 'Optima';
-  src: url('Optima-Regular-01.ttf') format('truetype');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Optima';
-  src: url('Optima-Bold-02.ttf') format('truetype');
+  src: url('/assets/fonts/optima-bold-subset.woff2') format('woff2');
   font-weight: 700;
   font-style: normal;
   font-display: swap;
+  unicode-range: U+0020-007E, U+00A0, U+00A9, U+00B7, U+00D7, U+2013-2014, U+2018-2019, U+201C-201D, U+2026, U+2039-203A, U+2713;
 }
 
 @font-face {
   font-family: 'Optima';
-  src: url('Optima-Italic-03.ttf') format('truetype');
+  src: url('/assets/css/Optima-Regular-01.ttf') format('truetype');
   font-weight: 400;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Optima';
-  src: url('Optima-BoldItalic-04.ttf') format('truetype');
-  font-weight: 700;
-  font-style: italic;
+  font-style: normal;
   font-display: swap;
 }
 
